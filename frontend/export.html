@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Export - Pixel Perfection</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+	<div class="app" data-theme="light">
+		<nav class="topbar">
+			<div class="brand"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Pixel Perfection</span></div>
+			<ul class="topnav">
+				<li><a href="/"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+				<li><a href="/static/export.html" class="active"><i class="fa-regular fa-floppy-disk"></i><span>Export</span></a></li>
+			</ul>
+			<div class="actions">
+				<button id="themeToggle" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+			</div>
+		</nav>
+		<section class="panel" style="margin:16px; display:grid; grid-template-columns: 1fr 360px; gap: 16px;">
+			<div class="card">
+				<h3>Preview</h3>
+				<div style="background: var(--panel-2); border:1px dashed var(--border); border-radius:12px; padding:12px; margin-top:8px;">
+					<img id="previewImg" src="" alt="Preview" style="max-width:100%; border-radius:12px; display:none;">
+					<p id="noPreview" class="muted">Enter a processed filename to preview.</p>
+				</div>
+			</div>
+			<div>
+				<h2>Export Image</h2>
+				<div class="param-row" style="margin-top:12px;">
+					<label>Filename <input type="text" id="file" placeholder="processed filename"></label>
+					<label>Format
+						<select id="format">
+							<option value="jpg">JPG</option>
+							<option value="png">PNG</option>
+							<option value="webp">WebP</option>
+						</select>
+					</label>
+				</div>
+				<div class="param-row">
+					<label><input type="checkbox" id="hires"> High-Resolution (Premium)</label>
+					<label><input type="checkbox" id="nowm"> No Watermark (Premium)</label>
+				</div>
+				<button id="downloadBtn" class="btn-primary" style="margin-top:12px;"><i class="fa-solid fa-download"></i> Download</button>
+				<div id="status" class="status-message" style="display:none;"></div>
+			</div>
+		</section>
+	</div>
+	<script>
+		const app=document.querySelector('.app');document.getElementById('themeToggle')?.addEventListener('click',()=>{app.setAttribute('data-theme', app.getAttribute('data-theme')==='light'?'dark':'light');});
+		const statusEl = document.getElementById('status');
+		const fileInput = document.getElementById('file');
+		const previewImg = document.getElementById('previewImg');
+		const noPreview = document.getElementById('noPreview');
+		function showStatus(msg, type){ statusEl.textContent = msg; statusEl.className=`status-message ${type}`; statusEl.style.display='block'; }
+		fileInput.addEventListener('input', ()=>{
+			const name = fileInput.value.trim();
+			if(name){ previewImg.src = `/images/${name}`; previewImg.style.display='block'; noPreview.style.display='none'; } else { previewImg.style.display='none'; noPreview.style.display='block'; }
+		});
+		document.getElementById('downloadBtn').addEventListener('click', async ()=>{
+			const filename = fileInput.value.trim();
+			const fmt = document.getElementById('format').value;
+			const hires = document.getElementById('hires').checked;
+			const nowm = document.getElementById('nowm').checked;
+			if(!filename){ showStatus('Enter a processed filename', 'error'); return; }
+			try{
+				const fd = new FormData(); fd.append('filename', filename); fd.append('format', fmt); fd.append('hires', String(hires)); fd.append('nowm', String(nowm));
+				const res = await fetch('/download', { method:'POST', body: fd });
+				if(!res.ok){ const j = await res.json().catch(()=>({detail:'Download error'})); throw new Error(j.detail || 'Download error'); }
+				const blob = await res.blob();
+				const url = window.URL.createObjectURL(blob);
+				const a = document.createElement('a'); a.href = url; a.download = `${filename}.${fmt}`; a.click(); window.URL.revokeObjectURL(url);
+				showStatus('Download started', 'success');
+			}catch(e){ showStatus(e.message, 'error'); }
+		});
+	</script>
+</body>
+</html>

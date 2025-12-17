@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Help - Pixel Perfection</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="stylesheet" href="/static/style.css">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<div class="app" data-theme="light">
+		<nav class="topbar">
+			<div class="brand"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Pixel Perfection</span></div>
+			<ul class="topnav">
+				<li><a href="/"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+				<li><a href="/static/help.html" class="active"><i class="fa-solid fa-circle-question"></i><span>Help</span></a></li>
+			</ul>
+			<div class="actions">
+				<button id="themeToggle" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+			</div>
+		</nav>
+		<section class="panel" style="margin:16px;">
+			<h2>FAQs</h2>
+			<div class="accordion" id="faq">
+				<div class="accordion-item">
+					<button class="accordion-trigger">How to upload? <i class="fa-solid fa-chevron-down"></i></button>
+					<div class="accordion-content"><p>Drag an image into the upload area in the Editor or click to browse.</p></div>
+				</div>
+				<div class="accordion-item">
+					<button class="accordion-trigger">How to remove background? <i class="fa-solid fa-chevron-down"></i></button>
+					<div class="accordion-content"><p>Choose Background tool, then click Apply. The result shows in the Edited panel.</p></div>
+				</div>
+				<div class="accordion-item">
+					<button class="accordion-trigger">Where are my edits? <i class="fa-solid fa-chevron-down"></i></button>
+					<div class="accordion-content"><p>Visit the Dashboard to see recent thumbnails and download results.</p></div>
+				</div>
+			</div>
+			<h3 style="margin-top:16px;">Tutorials</h3>
+			<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+				<div class="card">
+					<img src="https://images.unsplash.com/photo-1495567720989-cebdbdd97913?q=80&w=800&auto=format&fit=crop" alt="tutorial" style="width:100%; border-radius:12px;">
+					<p class="muted" style="margin-top:6px;">Quick start: Upload and adjust</p>
+				</div>
+				<div class="card">
+					<img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=800&auto=format&fit=crop" alt="tutorial" style="width:100%; border-radius:12px;">
+					<p class="muted" style="margin-top:6px;">Background removal best practices</p>
+				</div>
+				<div class="card">
+					<img src="https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0?q=80&w=800&auto=format&fit=crop" alt="tutorial" style="width:100%; border-radius:12px;">
+					<p class="muted" style="margin-top:6px;">Creative styles & color grading</p>
+				</div>
+			</div>
+		</section>
+	</div>
+	<script>
+		const app=document.querySelector('.app');
+		document.getElementById('themeToggle')?.addEventListener('click',()=>{app.setAttribute('data-theme', app.getAttribute('data-theme')==='light'?'dark':'light');});
+		document.querySelectorAll('.accordion-trigger').forEach(btn=>{
+			btn.addEventListener('click', ()=>{ const item = btn.parentElement; item.classList.toggle('open'); });
+		});
+	</script>
+</body>
+</html>

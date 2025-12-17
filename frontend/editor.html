@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Editor - Pixel Perfection</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="icon" type="image/png" href="/static/favicon.png">
+	<link rel="stylesheet" href="/static/style.css?v=4">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+	<div class="app" data-theme="light">
+		<nav class="topbar">
+			<div class="brand">
+				<i class="fa-solid fa-wand-magic-sparkles"></i>
+				<span>Pixel Perfection</span>
+			</div>
+			<ul class="topnav">
+				<li><a href="/"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+				<li><a href="/upload"><i class="fa-solid fa-cloud-arrow-up"></i><span>Upload</span></a></li>
+				<li><a href="/editor" class="active"><i class="fa-solid fa-sliders"></i><span>Editor</span></a></li>
+				<li><a href="/dashboard"><i class="fa-solid fa-clock-rotate-left"></i><span>History</span></a></li>
+			</ul>
+			<div class="actions">
+				<button id="themeToggle" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+				<div class="profile" id="profileMenu">
+					<button class="profile-btn" id="profileBtn">
+						<img src="https://ui-avatars.com/api/?name=PP&background=667eea&color=fff" alt="avatar">
+						<span id="profileName">Profile</span>
+						<i class="fa-solid fa-caret-down"></i>
+					</button>
+					<div class="profile-dropdown" id="profileDropdown">
+						<a href="/static/login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+						<a href="/static/register.html"><i class="fa-solid fa-user-plus"></i> Register</a>
+						<button id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<div class="layout">
+			<aside class="sidebar" id="sidebar">
+				<button class="tool" data-tool="crop" title="Crop (C)"><i class="fa-solid fa-crop-simple"></i></button>
+				<button class="tool" data-tool="resize" title="Resize (R)"><i
+						class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+				<button class="tool" data-tool="rotate" title="Rotate (T)"><i
+						class="fa-solid fa-rotate-right"></i></button>
+				<button class="tool" data-tool="flip" title="Flip (F)"><i
+						class="fa-solid fa-arrows-left-right"></i></button>
+				<button class="tool" data-tool="color_correction" title="Adjust (A)"><i
+						class="fa-solid fa-sun"></i></button>
+				<button class="tool" data-tool="blur" title="Blur"><i class="fa-solid fa-droplet"></i></button>
+				<button class="tool" data-tool="sharpen" title="Sharpen"><i class="fa-solid fa-wand-magic"></i></button>
+				<button class="tool" data-tool="background_removal" title="Background"><i
+						class="fa-regular fa-image"></i></button>
+				<button class="tool" data-tool="style_transfer" title="Filters"><i
+						class="fa-solid fa-filter"></i></button>
+			</aside>
+			<main class="workspace" id="editor">
+				<div class="toolbar">
+					<div class="left">
+						<button id="undoBtn" class="icon-btn" title="Undo (Ctrl+Z)"><i
+								class="fa-solid fa-rotate-left"></i></button>
+						<button id="redoBtn" class="icon-btn" title="Redo (Ctrl+Y)"><i
+								class="fa-solid fa-rotate-right"></i></button>
+						<a class="icon-btn" href="/export" title="Export"><i class="fa-regular fa-floppy-disk"></i></a>
+						<span id="fileChip" class="file-chip" style="display:none;"><i
+								class="fa-regular fa-image"></i><small id="fileMeta">image.jpg · 0×0</small></span>
+					</div>
+					<div class="right">
+						<span class="pill" style="cursor:default; user-select:none;">New • AI Enhance</span>
+						<button class="pill active" data-canvas="fit">Fit</button>
+						<button class="pill" data-canvas="actual">Actual</button>
+						<button class="pill" data-canvas="fill">Fill</button>
+					</div>
+				</div>
+				<section class="panel" id="uploadSection">
+					<h2>Upload Image</h2>
+					<div class="upload-area" id="uploadArea">
+						<input type="file" id="fileInput" accept="image/*" hidden>
+						<div class="upload-content">
+							<span class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+							<p>Drag & drop or click to upload</p>
+							<small>JPG, PNG, BMP, TIFF, WebP</small>
+						</div>
+					</div>
+					<div id="uploadProgress" class="progress" style="display:none;">
+						<div class="bar" id="uploadBar"></div>
+						<small id="uploadPct">0%</small>
+					</div>
+				</section>
+				<section class="canvas-panel panel">
+					<div class="canvas-grid">
+						<div class="canvas-wrap" id="previewSection" style="display:none;">
+							<div class="canvas-box">
+								<h3>Original</h3>
+								<img id="originalImage" src="" alt="Original Image">
+							</div>
+							<div class="canvas-box" id="processedImageContainer" style="display:none;">
+								<h3>Edited</h3>
+								<img id="processedImage" src="" alt="Processed Image">
+								<input type="range" id="beforeAfter" min="0" max="100" value="100" />
+							</div>
+						</div>
+						<div class="controls-wrap" id="transformationSection" style="display:none;">
+							<div class="control-group">
+								<label for="transformationType">Tool</label>
+								<select id="transformationType">
+									<option value="resize">Resize</option>
+									<option value="crop">Crop</option>
+									<option value="color_correction">Adjust</option>
+									<option value="rotate">Rotate</option>
+									<option value="flip">Flip</option>
+									<option value="blur">Blur</option>
+									<option value="sharpen">Sharpen</option>
+									<option value="background_removal">Background</option>
+									<option value="style_transfer">Style</option>
+								</select>
+							</div>
+							<div class="params-group" id="resizeParams">
+								<div class="param-row">
+									<label>Width <input type="number" id="resizeWidth" value="1080"></label>
+									<label>Height <input type="number" id="resizeHeight" value="1080"></label>
+								</div>
+								<div class="param-row">
+									<label>Preset
+										<select id="aspectPreset">
+											<option value="">Custom</option>
+											<option value="1080x1080">Instagram Square</option>
+											<option value="1920x1080">YouTube 1080p</option>
+											<option value="1200x627">LinkedIn</option>
+										</select>
+									</label>
+								</div>
+							</div>
+							<div class="params-group" id="cropParams" style="display:none;">
+								<div class="param-row">
+									<label>X <input type="number" id="cropX" value="0"></label>
+									<label>Y <input type="number" id="cropY" value="0"></label>
+								</div>
+								<div class="param-row">
+									<label>Width <input type="number" id="cropWidth" value="400"></label>
+									<label>Height <input type="number" id="cropHeight" value="300"></label>
+								</div>
+							</div>
+							<div class="params-group" id="colorParams" style="display:none;">
+								<div class="param-row">
+									<label>Brightness <input type="range" id="brightness" min="0" max="2" step="0.1"
+											value="1"></label>
+									<span id="brightnessValue">1.0</span>
+								</div>
+								<div class="param-row">
+									<label>Contrast <input type="range" id="contrast" min="0" max="2" step="0.1"
+											value="1"></label>
+									<span id="contrastValue">1.0</span>
+								</div>
+								<div class="param-row">
+									<label>Saturation <input type="range" id="saturation" min="0" max="2" step="0.1"
+											value="1"></label>
+									<span id="saturationValue">1.0</span>
+								</div>
+								<div class="param-row">
+									<label>Hue <input type="range" id="hue" min="-1" max="1" step="0.05"
+											value="0"></label>
+									<span id="hueValue">0.0</span>
+								</div>
+								<div class="param-row">
+									<label>Exposure <input type="range" id="exposure" min="-1" max="1" step="0.05"
+											value="0"></label>
+									<span id="exposureValue">0.0</span>
+								</div>
+							</div>
+							<div class="params-group" id="rotateParams" style="display:none;">
+								<div class="param-row">
+									<label>Angle <input type="range" id="rotateAngle" min="-180" max="180" step="1"
+											value="0"></label>
+									<span id="rotateValue">0°</span>
+								</div>
+							</div>
+							<div class="params-group" id="flipParams" style="display:none;">
+								<div class="param-row">
+									<label><input type="checkbox" id="flipH"> Horizontal</label>
+									<label><input type="checkbox" id="flipV"> Vertical</label>
+								</div>
+							</div>
+							<div class="params-group" id="blurParams" style="display:none;">
+								<div class="param-row">
+									<label>Radius <input type="range" id="blurRadius" min="0.5" max="10" step="0.5"
+											value="2"></label>
+									<span id="blurValue">2.0</span>
+								</div>
+							</div>
+							<div class="params-group" id="styleParams" style="display:none;">
+								<div class="param-row">
+									<label>Style
+										<select id="styleType">
+											<option value="artistic">Artistic</option>
+											<option value="vintage">Vintage</option>
+											<option value="black_white">Black & White</option>
+											<option value="cinematic">Cinematic</option>
+											<option value="hdr">HDR</option>
+											<option value="anime">Anime</option>
+											<option value="cyberpunk">Cyberpunk</option>
+										</select>
+									</label>
+								</div>
+							</div>
+							<div class="actions-row">
+								<button id="applyTransformation" class="btn-primary"><i class="fa-solid fa-bolt"></i>
+									Apply</button>
+							</div>
+							<div class="status-row">
+								<div id="statusMessage" class="status-message"></div>
+								<div id="loadingSpinner" class="loading-spinner" style="display: none;">
+									<div class="spinner"></div>
+									<p>Processing image...</p>
+								</div>
+							</div>
+						</div>
+				</section>
+			</main>
+		</div>
+	</div>
+	<button class="fab" id="aiEnhanceFab" title="Apply AI Enhance"><i class="fa-solid fa-bolt"></i></button>
+	<script src="/static/script.js?v=2"></script>
+</body>
+
+</html>

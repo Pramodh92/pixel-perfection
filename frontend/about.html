@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>About - Pixel Perfection</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="stylesheet" href="/static/style.css">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<div class="app" data-theme="light">
+		<nav class="topbar">
+			<div class="brand"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Pixel Perfection</span></div>
+			<ul class="topnav">
+				<li><a href="/"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+				<li><a href="/static/about.html" class="active"><i class="fa-solid fa-circle-info"></i><span>About</span></a></li>
+			</ul>
+			<div class="actions">
+				<button id="themeToggle" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+			</div>
+		</nav>
+		<section class="hero" style="margin:16px;">
+			<div class="bg" style="background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop');"></div>
+			<div class="content">
+				<h1 class="gradient-text">Crafting delightful editing experiences</h1>
+				<p class="muted max-w-lg" style="margin: 0 auto;">Empower everyone to create beautiful visuals with professional, AI-assisted tools in the browser.</p>
+			</div>
+		</section>
+		<section class="panel" style="margin:16px;">
+			<h3>Team</h3>
+			<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+				<div class="card center">
+					<img src="https://i.pravatar.cc/160?img=11" alt="member" style="width:80px; height:80px; border-radius:50%;">
+					<p><strong>Alex</strong></p>
+					<p class="muted">Product Designer</p>
+				</div>
+				<div class="card center">
+					<img src="https://i.pravatar.cc/160?img=22" alt="member" style="width:80px; height:80px; border-radius:50%;">
+					<p><strong>Sam</strong></p>
+					<p class="muted">Frontend Engineer</p>
+				</div>
+				<div class="card center">
+					<img src="https://i.pravatar.cc/160?img=33" alt="member" style="width:80px; height:80px; border-radius:50%;">
+					<p><strong>Jamie</strong></p>
+					<p class="muted">ML Engineer</p>
+				</div>
+			</div>
+			<p style="margin-top:12px;"><a class="btn-primary" href="/static/contact.html"><i class="fa-solid fa-envelope"></i> Contact Us</a></p>
+		</section>
+	</div>
+	<script>const app=document.querySelector('.app');document.getElementById('themeToggle')?.addEventListener('click',()=>{app.setAttribute('data-theme', app.getAttribute('data-theme')==='light'?'dark':'light');});</script>
+</body>
+</html>

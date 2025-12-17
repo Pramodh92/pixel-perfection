@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Login - Pixel Perfection</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="stylesheet" href="/static/style.css?v=4">
+</head>
+<body>
+	<div class="app" data-theme="dark">
+		<nav class="topbar">
+			<div class="brand">
+				<i class="fa-solid fa-wand-magic-sparkles"></i>
+				<span>Pixel Perfection</span>
+			</div>
+			<ul class="topnav">
+				<li><a href="/"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+				<li><a href="/pricing"><i class="fa-solid fa-ticket"></i><span>Pricing</span></a></li>
+			</ul>
+			<div class="actions">
+				<button id="themeToggle" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+			</div>
+		</nav>
+
+		<main class="split">
+			<div class="visual" style="background-image:url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600&auto=format&fit=crop');"></div>
+			<div class="form">
+				<div class="panel" style="max-width:420px; width:100%; margin: 0 auto;">
+					<h2 style="margin-bottom:12px;">Welcome back</h2>
+					<p class="muted" style="margin-bottom:16px;">Login to your workspace</p>
+					<div class="control-group">
+						<label>Email</label>
+						<input type="email" id="email" placeholder="you@example.com" />
+					</div>
+					<div class="control-group" style="margin-top:12px;">
+						<label>Password</label>
+						<input type="password" id="password" placeholder="Your password" />
+					</div>
+					<button id="loginBtn" class="btn-primary" style="width:100%; margin-top:16px;"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+					<div style="display:flex; gap:8px; margin-top:12px;">
+						<a class="btn-secondary" style="flex:1; text-align:center;" href="/auth/google/start"><i class="fa-brands fa-google"></i> Google</a>
+						<a class="btn-secondary" style="flex:1; text-align:center;" href="/auth/facebook/start"><i class="fa-brands fa-facebook"></i> Facebook</a>
+					</div>
+					<div id="status" class="status-message" style="display:none;"></div>
+					<p style="text-align:center;margin-top:12px;">
+						<a href="#" id="resetLink">Forgot password?</a>
+					</p>
+					<p style="text-align:center;margin-top:8px;">
+						No account? <a href="/static/register.html">Create one</a>
+					</p>
+				</div>
+			</div>
+		</main>
+	</div>
+	<script>
+		const app = document.querySelector('.app');
+		document.getElementById('themeToggle')?.addEventListener('click', ()=>{
+			const next = app.getAttribute('data-theme')==='light'?'dark':'light';
+			app.setAttribute('data-theme', next);
+		});
+		document.getElementById('resetLink').addEventListener('click', (e)=>{
+			e.preventDefault();
+			alert('Password reset coming soon.');
+		});
+		const statusEl = document.getElementById('status');
+		function showStatus(msg, type) { statusEl.textContent = msg; statusEl.className = `status-message ${type}`; statusEl.style.display='block'; }
+		document.getElementById('loginBtn').addEventListener('click', async () => {
+			const email = document.getElementById('email').value.trim();
+			const password = document.getElementById('password').value;
+			if (!email || !password) { showStatus('Email and password required', 'error'); return; }
+			try {
+				const res = await fetch('/auth/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email, password }) });
+				const data = await res.json();
+				if (!res.ok) throw new Error(data.detail || 'Login failed');
+				localStorage.setItem('pp_token', data.access_token);
+				showStatus('Login successful. Redirecting...', 'success');
+				setTimeout(()=>{ window.location.href = '/'; }, 600);
+			} catch(e) { showStatus(e.message, 'error'); }
+		});
+	</script>
+</body>
+</html>

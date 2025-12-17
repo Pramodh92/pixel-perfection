@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Dashboard - Pixel Perfection</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="icon" type="image/png" href="/static/favicon.png">
+	<link rel="stylesheet" href="/static/style.css?v=4">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+	<div class="app" data-theme="dark">
+		<nav class="topbar">
+			<div class="brand"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Pixel Perfection</span></div>
+			<ul class="topnav">
+				<li><a href="/"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+				<li><a href="/editor"><i class="fa-solid fa-sliders"></i><span>Editor</span></a></li>
+				<li><a href="/dashboard" class="active"><i class="fa-solid fa-gauge"></i><span>Dashboard</span></a></li>
+			</ul>
+			<div class="actions">
+				<button id="themeToggle" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+				<div class="profile" id="profileMenu">
+					<button class="profile-btn" id="profileBtn">
+						<img src="https://ui-avatars.com/api/?name=PP&background=667eea&color=fff" alt="avatar">
+						<span id="profileName">Profile</span>
+						<i class="fa-solid fa-caret-down"></i>
+					</button>
+					<div class="profile-dropdown" id="profileDropdown">
+						<a href="/static/login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+						<a href="/static/register.html"><i class="fa-solid fa-user-plus"></i> Register</a>
+						<button id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<div style="padding:24px;">
+			<!-- Stats Cards -->
+			<div
+				style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin-bottom:24px;">
+				<div class="card"
+					style="background:linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1)); border-color:rgba(99,102,241,0.3);">
+					<div style="display:flex; align-items:center; justify-content:space-between;">
+						<div>
+							<p class="muted" style="font-size:14px; margin-bottom:4px;">Total Edits</p>
+							<h2 id="totalEdits" style="font-size:32px; margin:0;">0</h2>
+						</div>
+						<div
+							style="width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg, var(--primary), var(--primary-2)); display:grid; place-items:center; color:white; font-size:24px;">
+							<i class="fa-solid fa-wand-magic-sparkles"></i>
+						</div>
+					</div>
+				</div>
+				<div class="card"
+					style="background:linear-gradient(135deg, rgba(139,92,246,0.1), rgba(236,72,153,0.1)); border-color:rgba(139,92,246,0.3);">
+					<div style="display:flex; align-items:center; justify-content:space-between;">
+						<div>
+							<p class="muted" style="font-size:14px; margin-bottom:4px;">This Week</p>
+							<h2 id="weekEdits" style="font-size:32px; margin:0;">0</h2>
+						</div>
+						<div
+							style="width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg, var(--primary-2), var(--primary-3)); display:grid; place-items:center; color:white; font-size:24px;">
+							<i class="fa-solid fa-chart-line"></i>
+						</div>
+					</div>
+				</div>
+				<div class="card"
+					style="background:linear-gradient(135deg, rgba(236,72,153,0.1), rgba(16,185,129,0.1)); border-color:rgba(236,72,153,0.3);">
+					<div style="display:flex; align-items:center; justify-content:space-between;">
+						<div>
+							<p class="muted" style="font-size:14px; margin-bottom:4px;">Favorite Tool</p>
+							<h3 id="favTool" style="font-size:20px; margin:0;">-</h3>
+						</div>
+						<div
+							style="width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg, var(--primary-3), var(--accent)); display:grid; place-items:center; color:white; font-size:24px;">
+							<i class="fa-solid fa-star"></i>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- History Section -->
+			<div class="panel">
+				<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+					<div>
+						<h2 style="margin:0 0 4px 0;">Recent Edits</h2>
+						<p class="muted" style="margin:0;">Your transformation history</p>
+					</div>
+					<a class="btn-secondary" href="/editor"><i class="fa-solid fa-plus"></i> New Edit</a>
+				</div>
+				<div id="historyGrid" class="grid"
+					style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));"></div>
+				<div id="emptyState" style="display:none; text-align:center; padding:60px 20px;">
+					<i class="fa-solid fa-image"
+						style="font-size:64px; color:var(--muted); opacity:0.5; margin-bottom:16px;"></i>
+					<h3 style="color:var(--muted);">No edits yet</h3>
+					<p class="muted">Start editing images to see your history here</p>
+					<a class="btn-primary" href="/editor" style="margin-top:16px; display:inline-block;"><i
+							class="fa-solid fa-wand-magic-sparkles"></i> Start Editing</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script src="/static/script.js?v=4"></script>
+	<script>
+		const app = document.querySelector('.app');
+		const themeToggle = document.getElementById('themeToggle');
+		themeToggle?.addEventListener('click', () => {
+			const next = app.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+			app.setAttribute('data-theme', next);
+		});
+
+		// Profile dropdown
+		const profileBtn = document.getElementById('profileBtn');
+		const dropdown = document.getElementById('profileDropdown');
+		profileBtn?.addEventListener('click', (e) => {
+			e.preventDefault();
+			dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+		});
+		document.addEventListener('click', (e) => {
+			if (!dropdown) return;
+			if (!dropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+				dropdown.style.display = 'none';
+			}
+		});
+
+		// Logout
+		document.getElementById('logoutBtn')?.addEventListener('click', () => {
+			localStorage.removeItem('pp_token');
+			window.location.href = '/';
+		});
+
+		// Load history
+		(async function loadHistory() {
+			try {
+				const token = localStorage.getItem('pp_token');
+				const headers = token ? { 'Authorization': `Bearer ${token}` } : {};
+				const res = await fetch('/history', { headers });
+				const data = await res.json();
+
+				const transformations = data.transformations || [];
+				document.getElementById('totalEdits').textContent = transformations.length;
+
+				// Calculate week edits
+				const weekAgo = new Date();
+				weekAgo.setDate(weekAgo.getDate() - 7);
+				const weekEdits = transformations.filter(t => new Date(t[6]) > weekAgo).length;
+				document.getElementById('weekEdits').textContent = weekEdits;
+
+				// Find favorite tool
+				const toolCounts = {};
+				transformations.forEach(t => {
+					const tool = t[3] || 'unknown';
+					toolCounts[tool] = (toolCounts[tool] || 0) + 1;
+				});
+				const favTool = Object.keys(toolCounts).sort((a, b) => toolCounts[b] - toolCounts[a])[0];
+				if (favTool) {
+					const toolNames = {
+						'resize': 'Resize',
+						'crop': 'Crop',
+						'color_correction': 'Adjust',
+						'rotate': 'Rotate',
+						'flip': 'Flip',
+						'blur': 'Blur',
+						'sharpen': 'Sharpen',
+						'background_removal': 'Background',
+						'style_transfer': 'Style'
+					};
+					document.getElementById('favTool').textContent = toolNames[favTool] || favTool;
+				}
+
+				// Display history
+				const grid = document.getElementById('historyGrid');
+				const emptyState = document.getElementById('emptyState');
+
+				if (transformations.length === 0) {
+					emptyState.style.display = 'block';
+					grid.style.display = 'none';
+				} else {
+					emptyState.style.display = 'none';
+					grid.style.display = 'grid';
+
+					transformations.slice(0, 24).forEach(row => {
+						const card = document.createElement('div');
+						card.className = 'card';
+						card.style.padding = '0';
+						card.style.overflow = 'hidden';
+
+						const toolNames = {
+							'resize': 'Resize',
+							'crop': 'Crop',
+							'color_correction': 'Adjust',
+							'rotate': 'Rotate',
+							'flip': 'Flip',
+							'blur': 'Blur',
+							'sharpen': 'Sharpen',
+							'background_removal': 'Background',
+							'style_transfer': 'Style'
+						};
+
+						card.innerHTML = `
+							<img src="/images/${row[2]}" alt="thumb" style="width:100%; height:180px; object-fit:cover; display:block;">
+							<div style="padding:12px;">
+								<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+									<span style="font-weight:600; font-size:14px;">${toolNames[row[3]] || row[3]}</span>
+									<a class="icon-btn" href="/images/${row[2]}" download title="Download" style="padding:4px 8px;">
+										<i class='fa-solid fa-download'></i>
+									</a>
+								</div>
+								<small class="muted">${new Date(row[6]).toLocaleDateString()}</small>
+							</div>
+						`;
+						grid.appendChild(card);
+					});
+				}
+			} catch (e) {
+				console.error('Failed to load history:', e);
+				document.getElementById('emptyState').style.display = 'block';
+			}
+		})();
+	</script>
+</body>
+
+</html>

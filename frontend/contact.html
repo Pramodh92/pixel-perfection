@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Contact - Pixel Perfection</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="stylesheet" href="/static/style.css">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<div class="app" data-theme="light">
+		<nav class="topbar">
+			<div class="brand"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Pixel Perfection</span></div>
+			<ul class="topnav">
+				<li><a href="/"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+				<li><a href="/static/contact.html" class="active"><i class="fa-solid fa-envelope"></i><span>Contact</span></a></li>
+			</ul>
+			<div class="actions">
+				<button id="themeToggle" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+			</div>
+		</nav>
+		<section class="panel" style="margin:16px; max-width:680px; background-image: linear-gradient(135deg, rgba(102,126,234,0.12), rgba(139,92,246,0.12));">
+			<h2>Contact Support</h2>
+			<div class="control-group" style="margin-top:12px;">
+				<label>Your Email</label>
+				<input type="email" id="email" placeholder="you@example.com" />
+			</div>
+			<div class="control-group" style="margin-top:12px;">
+				<label>Message</label>
+				<textarea id="message" rows="6" placeholder="How can we help?" style="width:100%; padding:10px; border-radius:12px; border:1px solid var(--border); background: var(--panel-2);"></textarea>
+			</div>
+			<button id="sendBtn" class="btn-primary" style="margin-top:12px;"><i class="fa-solid fa-paper-plane"></i> Send</button>
+			<div id="status" class="status-message" style="display:none;"></div>
+		</section>
+	</div>
+	<script>
+		const app=document.querySelector('.app');document.getElementById('themeToggle')?.addEventListener('click',()=>{app.setAttribute('data-theme', app.getAttribute('data-theme')==='light'?'dark':'light');});
+		const statusEl = document.getElementById('status');
+		function showStatus(msg, type){ statusEl.textContent = msg; statusEl.className=`status-message ${type}`; statusEl.style.display='block'; }
+		document.getElementById('sendBtn').addEventListener('click', ()=>{
+			const email = document.getElementById('email').value.trim();
+			const msg = document.getElementById('message').value.trim();
+			if(!email || !msg){ showStatus('Please fill out your email and message.', 'error'); return; }
+			window.location.href = `mailto:support@example.com?subject=Pixel%20Perfection%20Support&body=${encodeURIComponent(msg + '\n\nFrom: ' + email)}`;
+			showStatus('Opening email client...', 'info');
+		});
+	</script>
+</body>
+</html>

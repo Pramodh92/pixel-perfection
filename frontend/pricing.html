@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pricing - Pixel Perfection</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+	<div class="app" data-theme="light">
+		<nav class="topbar">
+			<div class="brand"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Pixel Perfection</span></div>
+			<ul class="topnav">
+				<li><a href="/"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+				<li><a href="/static/editor.html"><i class="fa-solid fa-sliders"></i><span>Editor</span></a></li>
+				<li><a href="/static/pricing.html" class="active"><i class="fa-solid fa-ticket"></i><span>Pricing</span></a></li>
+			</ul>
+			<div class="actions">
+				<button id="themeToggle" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+			</div>
+		</nav>
+		<section class="panel" style="margin:16px;">
+			<h2>Choose your plan</h2>
+			<div class="pricing" style="margin-top:12px;">
+				<div class="card">
+					<h3>Free</h3>
+					<p class="price">$0</p>
+					<ul style="margin:8px 0 12px 18px;">
+						<li>Basic tools</li>
+						<li>Standard export</li>
+						<li>Watermark</li>
+					</ul>
+					<a class="btn-primary" href="/static/register.html">Get Started</a>
+				</div>
+				<div class="card">
+					<h3>Premium</h3>
+					<p class="price">$9<span style="font-size:14px; color:var(--muted);">/mo</span></p>
+					<ul style="margin:8px 0 12px 18px;">
+						<li>All tools + AI</li>
+						<li>High-resolution export</li>
+						<li>No watermark</li>
+						<li>Cloud history</li>
+					</ul>
+					<a class="btn-primary" href="#">Upgrade</a>
+				</div>
+			</div>
+			<h3 style="margin-top:16px;">Compare</h3>
+			<div class="card">
+				<table class="table">
+					<thead>
+						<tr><th>Feature</th><th>Free</th><th>Premium</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>AI Tools</td><td>Limited</td><td>Full</td></tr>
+						<tr><td>Export Quality</td><td>Standard</td><td>High-Res</td></tr>
+						<tr><td>Watermark</td><td>Yes</td><td>No</td></tr>
+						<tr><td>History</td><td>Local</td><td>Cloud</td></tr>
+					</tbody>
+				</table>
+				<div style="margin-top:12px; display:flex; gap:8px;">
+					<a class="btn-primary" href="#"><i class="fa-brands fa-cc-stripe"></i> Checkout</a>
+					<a class="btn-secondary" href="#"><i class="fa-brands fa-paypal"></i> PayPal</a>
+				</div>
+			</div>
+		</section>
+	</div>
+	<script>const app=document.querySelector('.app');document.getElementById('themeToggle')?.addEventListener('click',()=>{app.setAttribute('data-theme', app.getAttribute('data-theme')==='light'?'dark':'light');});</script>
+</body>
+</html>

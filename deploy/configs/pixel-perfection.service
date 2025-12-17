@@ -1,0 +1,34 @@
+[Unit]
+Description=Pixel Perfection FastAPI Application
+After=network.target
+
+[Service]
+Type=notify
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/var/www/pixel-perfection
+Environment="PATH=/var/www/pixel-perfection/venv/bin"
+EnvironmentFile=/var/www/pixel-perfection/.env
+ExecStart=/var/www/pixel-perfection/venv/bin/gunicorn \
+    --workers 4 \
+    --worker-class uvicorn.workers.UvicornWorker \
+    --bind 127.0.0.1:8000 \
+    --timeout 120 \
+    --access-logfile /var/log/pixel-perfection/access.log \
+    --error-logfile /var/log/pixel-perfection/error.log \
+    --log-level info \
+    backend.main:app
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Limits
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pixel Perfection - Home</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="icon" type="image/png" href="/static/favicon.png">
+	<link rel="stylesheet" href="/static/style.css?v=4">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+	<div class="app" data-theme="dark">
+		<nav class="topbar">
+			<div class="brand">
+				<i class="fa-solid fa-wand-magic-sparkles"></i>
+				<span>Pixel Perfection</span>
+			</div>
+			<ul class="topnav">
+				<li><a href="/" class="active"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+				<li><a href="/editor"><i class="fa-solid fa-sliders"></i><span>Editor</span></a></li>
+				<li><a href="/dashboard"><i class="fa-solid fa-gauge"></i><span>Dashboard</span></a></li>
+				<li><a href="/pricing"><i class="fa-solid fa-ticket"></i><span>Pricing</span></a></li>
+				<li><a href="/help"><i class="fa-solid fa-circle-question"></i><span>Help</span></a></li>
+			</ul>
+			<div class="actions">
+				<button id="themeToggle" class="icon-btn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+				<div class="profile" id="profileMenu">
+					<button class="profile-btn" id="profileBtn">
+						<img src="https://ui-avatars.com/api/?name=PP&background=667eea&color=fff" alt="avatar">
+						<span id="profileName">Profile</span>
+						<i class="fa-solid fa-caret-down"></i>
+					</button>
+					<div class="profile-dropdown" id="profileDropdown">
+						<a href="/static/login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+						<a href="/static/register.html"><i class="fa-solid fa-user-plus"></i> Register</a>
+						<button id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<!-- Hero -->
+		<section class="hero" style="margin:16px;">
+			<div class="bg"
+				style="background-image:url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1600&auto=format&fit=crop');">
+			</div>
+			<div class="content">
+				<h1 style="font-size:48px; margin-bottom:12px;">
+					<span class="gradient-text">Create Stunning Photos with Ease.</span>
+				</h1>
+				<p class="muted max-w-lg" style="margin:0 auto 16px;">AI-powered tools for cropping, resizing, filters,
+					background removal, and style transfer — all in a fast, elegant workspace.</p>
+				<div class="actions">
+					<a class="btn-primary" href="/editor"><i class="fa-solid fa-wand-magic-sparkles"></i> Start
+						Editing</a>
+					<a class="btn-secondary" href="#learn-more"><i class="fa-solid fa-circle-info"></i> Learn More</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Preview Gallery -->
+		<section id="learn-more" class="panel" style="margin:16px;">
+			<h2 style="margin-bottom:12px;">Before & After</h2>
+			<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+				<div class="card">
+					<img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?q=80&w=800&auto=format&fit=crop"
+						alt="Sample 1" style="width:100%; border-radius:12px;">
+					<p class="muted" style="margin-top:8px;">Color correction + sharpen</p>
+				</div>
+				<div class="card">
+					<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=800&auto=format&fit=crop"
+						alt="Sample 2" style="width:100%; border-radius:12px;">
+					<p class="muted" style="margin-top:8px;">Background removal</p>
+				</div>
+				<div class="card">
+					<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop"
+						alt="Sample 3" style="width:100%; border-radius:12px;">
+					<p class="muted" style="margin-top:8px;">Style transfer</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Features -->
+		<section class="panel" style="margin:16px;">
+			<h2 style="margin-bottom:12px;">Everything you need</h2>
+			<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+				<div class="canvas-box"><i class="fa-solid fa-sliders"></i><strong>Adjustments</strong>
+					<p class="muted">Brightness, contrast, saturation, hue, exposure with real-time preview.</p>
+				</div>
+				<div class="canvas-box"><i class="fa-solid fa-wand-magic"></i><strong>AI Tools</strong>
+					<p class="muted">Background removal, style transfer, and auto-enhance.</p>
+				</div>
+				<div class="canvas-box"><i class="fa-solid fa-cloud-arrow-up"></i><strong>Cloud</strong>
+					<p class="muted">Versioned history and easy export.</p>
+				</div>
+				<div class="canvas-box"><i class="fa-solid fa-gauge"></i><strong>Performance</strong>
+					<p class="muted">Fast, responsive UI with keyboard shortcuts and mobile support.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Testimonials -->
+		<section class="panel" style="margin:16px;">
+			<h2 style="margin-bottom:12px;">Loved by creators</h2>
+			<div class="testimonials">
+				<div class="testimonial">
+					<img src="https://i.pravatar.cc/100?img=12" alt="User">
+					<div>
+						<p>“The best browser editor I’ve tried. Background removal is magic.”</p>
+						<small class="muted">Ava, Content Creator</small>
+					</div>
+				</div>
+				<div class="testimonial">
+					<img src="https://i.pravatar.cc/100?img=25" alt="User">
+					<div>
+						<p>“Sleek, fast, and powerful. Replaced my desktop workflow.”</p>
+						<small class="muted">Liam, Photographer</small>
+					</div>
+				</div>
+				<div class="testimonial">
+					<img src="https://i.pravatar.cc/100?img=36" alt="User">
+					<div>
+						<p>“Feels like Canva + Photoshop. The AI enhance is incredible.”</p>
+						<small class="muted">Maya, Designer</small>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CTA -->
+		<section class="panel center" style="margin:16px;">
+			<h2>Ready to get started?</h2>
+			<p class="muted">Sign up and start editing in seconds.</p>
+			<div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+				<a class="btn-primary" href="/static/register.html"><i class="fa-solid fa-user-plus"></i> Create
+					Account</a>
+				<a class="btn-secondary" href="/static/login.html"><i class="fa-solid fa-right-to-bracket"></i>
+					Login</a>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="footer">
+			<div class="rows">
+				<div>
+					<strong>Pixel Perfection</strong>
+					<p class="muted">Create stunning photos with ease.</p>
+				</div>
+				<div>
+					<strong>Product</strong>
+					<ul style="list-style:none; padding:0; margin-top:8px;">
+						<li><a href="/editor">Editor</a></li>
+						<li><a href="/pricing">Pricing</a></li>
+						<li><a href="/help">Help</a></li>
+					</ul>
+				</div>
+				<div>
+					<strong>Company</strong>
+					<ul style="list-style:none; padding:0; margin-top:8px;">
+						<li><a href="/static/about.html">About</a></li>
+						<li><a href="/static/contact.html">Contact</a></li>
+					</ul>
+				</div>
+				<div>
+					<strong>Follow</strong>
+					<div style="display:flex; gap:10px; margin-top:8px;">
+						<a href="#" class="icon-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+						<a href="#" class="icon-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+						<a href="#" class="icon-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+					</div>
+				</div>
+			</div>
+			<small class="muted" style="text-align:center;">© <span id="year"></span> Pixel Perfection</small>
+		</footer>
+	</div>
+	<script src="/static/script.js?v=3"></script>
+	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+
+</html>
